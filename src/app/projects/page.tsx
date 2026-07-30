@@ -10,10 +10,11 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   const projects = [
     {
-      title: 'homepage.sutorus.com',
-      description: "A life tracking site that lets users keep track of everything that they have done such as movies seen, books read, and restaurants attended.",
-      tags: ['Life Tracking', 'Next.js', 'React'],
+      title: 'Cairnholm',
+      description: "A personal life-operating-system: habits, meals, budget, fitness, travel, and more in one dashboard, with an AI assistant that can answer questions about your own data.",
+      tags: ['Life Tracking', 'Next.js', 'AI Assistant', 'Cloud Run'],
       status: 'Active',
+      href: '/projects/cairnholm',
     },
   ];
 
@@ -36,8 +37,9 @@ export default function ProjectsPage() {
           {/* Projects Grid */}
           <div className="grid gap-8 mb-16">
             {projects.map((project, index) => (
-              <div
+              <Link
                 key={index}
+                href={project.href}
                 className="group relative overflow-hidden rounded-2xl bg-muted/30 p-8 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl"
               >
                 <div className="flex items-start justify-between mb-4">
@@ -53,7 +55,7 @@ export default function ProjectsPage() {
                   {project.description}
                 </p>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 mb-2">
                   {project.tags.map((tag, tagIndex) => (
                     <span
                       key={tagIndex}
@@ -63,7 +65,22 @@ export default function ProjectsPage() {
                     </span>
                   ))}
                 </div>
-              </div>
+
+                <span className="inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                  Learn more
+                  <svg
+                    className="w-4 h-4 transition-transform group-hover:translate-x-1"
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                  </svg>
+                </span>
+              </Link>
             ))}
           </div>
 
